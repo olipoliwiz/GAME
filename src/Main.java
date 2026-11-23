@@ -1,6 +1,12 @@
 package Game;
-
 import java.util.Scanner;
+
+/**
+ * MAIN METHOD
+ * @author Oliver Baumgart
+ * @version 11/23/26
+ * CMSC 255 - game project
+ */
 
 public class Main {
 
@@ -9,6 +15,11 @@ public class Main {
 
         int people = getPositiveNumber(input,
                 "Enter the number of players: ");
+
+        while (people < 2) {
+            people = getPositiveNumber(input,
+                    "You need at least 2 players: ");
+        }
 
         int maxPoints = getPositiveNumber(input,
                 "Enter the maximum points to play to: ");
@@ -19,9 +30,11 @@ public class Main {
             players[i] = new Players("Player " + (i + 1));
         }
 
-        Players winner = playGame(players, maxPoints);
+        Players winner = playGame(players, maxPoints, input);
 
         System.out.println("\nWinner: " + winner.getName());
+
+        System.out.println("\nFinal Player Statistics:");
 
         for (Players player : players) {
             displayPlayerStats(player);
@@ -31,7 +44,7 @@ public class Main {
     }
 
     /**
-     * Prompts until the user enters a positive integer.
+     * makes sure user inputs a positive num
      */
     public static int getPositiveNumber(Scanner input, String prompt) {
         System.out.println(prompt);
@@ -52,12 +65,17 @@ public class Main {
     }
 
     /**
-     * Runs player turns until someone reaches the target.
+     * runs player turn
      */
-    public static Players playGame(Players[] players, int maxPoints) {
+    public static Players playGame(Players[] players,
+                                   int maxPoints, Scanner input) {
+
+        Board board = new Board();
+
         while (true) {
             for (Players player : players) {
-                player.takeTurn();
+
+                player.takeTurn(input, board, maxPoints);
 
                 if (player.getPoints() >= maxPoints) {
                     return player;
@@ -67,7 +85,7 @@ public class Main {
     }
 
     /**
-     * Displays a player's name, points, and number of rolls.
+     * displays player stats
      */
     public static void displayPlayerStats(Players player) {
         System.out.println(player.toString());
