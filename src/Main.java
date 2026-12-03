@@ -8,35 +8,36 @@ import java.util.Scanner;
  * CMSC 255 - game project
  */
 
+
+// We need to make sure that all variable names are matching and inheritance and polymorphism is implemented throughout the classes.
 public class Main {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        int people = getPositiveNumber(input,
-                "Enter the number of players: ");
+        int people = getPositiveNumber(input, "Enter the number of players: ");
 
-        while (people < 2) {
+        while (people < 2)
+        {
             people = getPositiveNumber(input,
                     "You need at least 2 players: ");
         }
 
-        int maxPoints = getPositiveNumber(input,
-                "Enter the maximum points to play to: ");
+        int maxPoints = getPositiveNumber(input, "Enter the maximum points to play to: ");
 
         Players[] players = new Players[people];
-
-        for (int i = 0; i < players.length; i++) {
+        for (int i = 0; i < players.length; i++)
+        {
             players[i] = new Players("Player " + (i + 1));
         }
-
         Players winner = playGame(players, maxPoints, input);
 
         System.out.println("\nWinner: " + winner.getName());
 
         System.out.println("\nFinal Player Statistics:");
 
-        for (Players player : players) {
+        for (Players player : players)
+        {
             displayPlayerStats(player);
         }
 
@@ -46,7 +47,8 @@ public class Main {
     /**
      * makes sure user inputs a positive num
      */
-    public static int getPositiveNumber(Scanner input, String prompt) {
+    public static int getPositiveNumber(Scanner input, String prompt)
+    {
         System.out.println(prompt);
 
         while (true) {
@@ -67,8 +69,8 @@ public class Main {
     /**
      * runs player turn
      */
-    public static Players playGame(Players[] players,
-                                   int maxPoints, Scanner input) {
+    public static Players playGame(Players[] players, int maxPoints, Scanner input)
+    {
 
         Board board = new Board();
 

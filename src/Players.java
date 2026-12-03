@@ -81,8 +81,7 @@ public class Players
             roll();
             int die1 = die.getDie1();
             int die2 = die.getDie2();
-            System.out.println("You rolled: "
-                    + die1 + " and " + die2);
+            System.out.println("You rolled: " + die1 + " and " + die2);
 
             if (die.rolledOne()) {
                 System.out.println("Bust! You lost your turn points.");
@@ -107,7 +106,8 @@ public class Players
             System.out.println("Turn points: " + turnPoints);
             System.out.println("Current score: " + playerScore);
 
-            if (playerScore + turnPoints >= maxPoints) {
+            if (playerScore + turnPoints >= maxPoints)
+            {
                 addPoints(turnPoints);
                 System.out.println("You reached the target score!");
                 return;
@@ -116,7 +116,8 @@ public class Players
             System.out.print("Roll again? (yes/no): ");
             String answer = input.next();
 
-            if (!answer.equalsIgnoreCase("yes")) {
+            if (!answer.equalsIgnoreCase("yes"))
+            {
                 keepRolling = false;
             }
         }
@@ -131,8 +132,7 @@ public class Players
      */
     @Override
     public String toString() {
-        return name + " | Score: " + playerScore
-                + " | Rolls: " + rollCount;
+        return name + " | Score: " + playerScore + " | Rolls: " + rollCount;
     }
 }
 
