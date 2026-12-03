@@ -51,7 +51,8 @@ public class Main {
     {
         System.out.println(prompt);
 
-        while (true) {
+        while (true)
+        {
             if (input.hasNextInt()) {
                 int number = input.nextInt();
 
@@ -89,7 +90,8 @@ public class Main {
     /**
      * displays player stats
      */
-    public static void displayPlayerStats(Players player) {
+    public static void displayPlayerStats(Players player)
+    {
         System.out.println(player.toString());
     }
 }

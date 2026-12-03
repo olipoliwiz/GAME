@@ -64,7 +64,8 @@ public class Players
     /**
      * rolls die and keeps track of roll count
      */
-    public void roll() {
+    public void roll()
+    {
         die.rollDice();
         rollCount++;
     }
@@ -77,26 +78,30 @@ public class Players
         int turnPoints = 0;
         boolean keepRolling = true;
         System.out.println("\n" + name + "'s turn!");
-        while (keepRolling) {
+        while (keepRolling)
+        {
             roll();
             int die1 = die.getDie1();
             int die2 = die.getDie2();
             System.out.println("You rolled: " + die1 + " and " + die2);
 
-            if (die.rolledOne()) {
+            if (die.rolledOne())
+            {
                 System.out.println("Bust! You lost your turn points.");
                 turnPoints = 0;
                 break;
             }
             int points = board.getPoints(die1, die2);
 
-            if (die.isDoubles()) {
+            if (die.isDoubles())
+            {
                 System.out.println("You rolled doubles!");
                 CriticalBoard critical = new CriticalBoard();
                 critical.applyEffect(this);
                 int multiplier = critical.getMultiplier();
 
-                if (multiplier > 1) {
+                if (multiplier > 1)
+                {
                     points *= multiplier;
                 }
             }
