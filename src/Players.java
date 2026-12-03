@@ -75,16 +75,19 @@ public class Players
      */
     public void takeTurn(Scanner input, Board board, int maxPoints)
     {
+        //declartation of takeTurn variables
         int turnPoints = 0;
         boolean keepRolling = true;
         System.out.println("\n" + name + "'s turn!");
         while (keepRolling)
         {
+            //roll variable declarations
             roll();
             int die1 = die.getDie1();
             int die2 = die.getDie2();
             System.out.println("You rolled: " + die1 + " and " + die2);
 
+            // checks if roll one
             if (die.rolledOne())
             {
                 System.out.println("Bust! You lost your turn points.");
@@ -92,19 +95,6 @@ public class Players
                 break;
             }
             int points = board.getPoints(die1, die2);
-
-            if (die.isDoubles())
-            {
-                System.out.println("You rolled doubles!");
-                CriticalBoard critical = new CriticalBoard();
-                critical.applyEffect(this);
-                int multiplier = critical.getMultiplier();
-
-                if (multiplier > 1)
-                {
-                    points *= multiplier;
-                }
-            }
 
             turnPoints += points;
 

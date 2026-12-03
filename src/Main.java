@@ -75,7 +75,8 @@ public class Main {
 
         Board board = new Board();
 
-        while (true) {
+        while (true)
+        {
             for (Players player : players) {
 
                 player.takeTurn(input, board, maxPoints);
